@@ -10,6 +10,9 @@ class StringCalculator
       tokens = numbers.split(/,|\n/)
     end
 
-    tokens.map(&:to_i).sum
+    ints = tokens.map(&:to_i)
+    negatives = ints.select { |n| n < 0 }
+    raise ArgumentError, "Negative numbers not allowed: #{negatives.join(' ')}" if negatives.any?
+    ints.sum
   end
 end
