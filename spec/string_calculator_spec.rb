@@ -10,4 +10,7 @@ RSpec.describe StringCalculator do
   it "sums two comma separated numbers" do
     expect(StringCalculator.new.add("1,2")).to eq(3)
   end
+  it "sums multiple comma-separated numbers" do
+    expect(StringCalculator.new.add("1,2,3,4")).to eq(10)
+  end
 end
